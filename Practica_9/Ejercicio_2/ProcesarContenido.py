@@ -26,4 +26,20 @@ with open(rutaMundo, "r", encoding="utf-8") as f:
 with open("numeros.txt", "w", encoding="utf-8") as f:
     for n in range(11):
         f.write(f"{n}\n")
-    with open ("numeros.txt", "r", encoding="utf-8") as f2:
+
+with open ("numeros.txt", "r", encoding="utf-8") as f2:
+    numeros = [int(linea.strip()) for linea in f2 if linea.strip()]
+    if numeros:
+        print(f"Suma: {sum(numeros)}")
+        print(f"Media: {sum(numeros) / len(numeros)}")
+        print(f"Máximo: {max(numeros)}")
+        print(f"Mínimo: {min(numeros)}")
+    else:
+        print("El archivo no contiene números.")
+
+with open ("numeros.txt", "r", encoding="utf-8") as f:
+    numeros = [int(linea.strip()) for linea in f if linea.strip()]
+    with open("pares.txt", "w", encoding="utf-8") as f2:
+        for x in numeros:
+            if x % 2 == 0:
+                f2.write(f"{x}\n")
